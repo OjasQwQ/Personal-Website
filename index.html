@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang= "eng">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width= device-width, initial-scale=1">
+        <title>Ojas Thakur - Personal Website</title>
+    </head>
+    <body>
+        <main class="desktop">
+            <nav class="desktop-icons">
+                <a class="desktop-icon" href="#about">
+                    <span class="icon"> A </span>
+                    <span>About</span>
+                </a>
+                <a class="desktop-icon" href="#projects">
+                    <span class="icon">  </span>
+                    <span>Projects</span>
+                </a>
+                <a class="desktop-icon" href="maitp:ojasthakur.qwq@gmail.com">
+                    <span class="icon"> M </span>
+                    <span> Contact </span>
+                </a>
+            </nav>
+
+            <section class="window" id="about">
+                <header class="title-bar">
+                    <strong> Portfolio.exe </strong>
+                    <div class="title-controls">
+                        <span> _ </span>
+                        <span> □ </span>
+                        <span> x </span>
+                    </div>
+                </header>
+                <div class="window-body">
+                    <aside class="sidebar">
+                        <div class="profile-image"> YN </div>
+                        <strong> Ojas Thakur </strong>
+                        <a href="#about"> About </a>
+                        <a href="#projects"> Projects </a>
+                        <a href="@mailto:ojasthakur.qwq@gmail.com">Email</a>
+                    </aside>
+                    <article class="content">
+                        <h1>hello, I'm Ojas.</h1>
+                        <p>
+                            I design and build thoughtful digital experience. Will replace this paragraph
+                            with a short intro.
+                        </p>
+
+                        <h2 id="projects"> Selected Projects </h2>
+                        <div class="projects">
+                            <section class="project">
+                                <h3> Project One </h3>
+                                <p> A short description of what I made and tech used.</p>
+                            </section>
+
+                            <section class="project">
+                                <h3> Project Two </h3>
+                                <p> A short description of what you made and the technologies used. </p>
+                            </section>
+
+                            <section class="project">
+                                <h3> Project Three </h3>
+                                <p> Description</p>
+                            </section>
+
+                            <section class="project">
+                                <h3> Project Four </h3>
+                                <p> Desc </p>
+                            </section>
+                        </div>   
+                    </article>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="taskbar">
+            <button class="start-button" type="button"> Start </button>
+            <button class="task-button" type="button"> Portfolio.exe </button>
+            <time class="clock" id="clock"></time>
+        </footer>
+
+        <script>
+            const clock = document.querySelector("#clock");
+
+            function updateClock() {
+                clock.textContent = new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        </script>
+    </body>
+</html>
