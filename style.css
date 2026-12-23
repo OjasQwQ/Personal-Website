@@ -1,0 +1,224 @@
+:root {
+    --black: #111;
+    --white: #fff;
+    --panel: #dedede;
+    --light: #f2f2f2;
+    --medium: #ededed;
+    --dark: #777;
+    --border: #797979;
+}
+
+* {
+    box-sizing: border-box;
+}
+body {
+    margin:0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--black);
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.08) 0,
+            rgba(255,255,255,0.08) 2px,
+            rgba(0,0,0,0.24) 2px,
+            rgba(0,0,0,0.04) 4px
+        ),
+        linear-gradient(135deg, #8893a3, #c4cad2);
+}
+
+.desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding:28px;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction:column;
+    gap: 24px;
+}
+
+.desktop-icon .icon{
+    display:grip;
+    place-items: centre;
+    width:52;
+    height: 52px;
+    margin:0 auto 7px;
+    border: 2px solid #eee;
+    background: #333;
+    font-size: 27px;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.window {
+    position: absolute;
+    top: 70px;
+    left: 150px;
+    width: min(720px, calc(100vw - 190px));
+    height:430px;
+    border: 2px solid var(--border);
+    border-radius: 6px 6px 0 0;
+    background: white;
+    box-shadow: 8px 8px 18px rgba(0,0,0, 0.55);
+}
+
+.title-bar {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-betweem;
+    padding: 0 10px;
+    color: white;
+    background: linear-gradient(#555, #111);
+    border-bottom: 2px solid var(--border);
+    user-select: none;
+}
+
+.title-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.title-controls span{
+    display: grip;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    background: #222;
+    font-size: 11px;
+}
+
+.window-body{
+    height: calc(100% - 38px);
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    overflow: hidden;
+}
+
+.sidebar {
+    padding:16px;
+    border-right:2px solid #aaa;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #dedede 0,
+            #dedede 7px,
+            #c7c7c7 7px,
+            #c7c7c7 8px
+        );
+}
+
+.profile-image{
+    width:128px;
+    height: 128px;
+    display:grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border: 2px solid #777;
+    background: #eee;
+    font-size: 48px;
+}
+
+.sidebar a{
+    display:block;
+    margin:7px 0;
+    color:black;
+}
+
+.content {
+    overflow-y: auto;
+    padding: 28px;
+    background: white;
+}
+
+h1, h2 {
+    margin-top:0;
+    font-family: Georgia, serif;
+}
+
+h1 {
+    font-size: 32px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 12px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:12px
+}
+
+.project {
+    border: 2px solid #bbb;
+    background: #eee;
+    padding: 14px;
+}
+
+.project h3{
+    margin: 0 0 8px;
+}
+
+.taskbar{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-top:2px solid #aaa;
+    background: linear-gradient(#ddd,#aaa);
+    z-index: 100;
+}
+
+.start-button, .task-button{
+    height:32px;
+    border: 1px solid #777;
+    border-radius: 5px;
+    background: linear-gradient(#fff,#ddd);
+    color:black;
+    cursor: pointer;
+}
+
+.start-button {
+    min-width: 96px;
+    font-weight: bold;
+}
+
+.task-button{
+    min-width: 160px;
+}
+
+.clock{
+    margin-left: auto;
+    padding: 7px 12px;
+    border: 1px solid #777;
+    background: #ddd;
+    font-size: 13px;
+}
+
+@media (max-width:700px) {
+    .window{
+        left: 15px;
+        top: 20px;
+        width: calc(100vw - 30px);
+        height: calc(100vh - 78px);
+    }
+
+    .window-body {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        display:none;
+    }
+    .projects {
+        grid-template-columns: 1fr;
+    }
+}
