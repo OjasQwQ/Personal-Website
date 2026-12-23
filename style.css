@@ -11,19 +11,24 @@
 * {
     box-sizing: border-box;
 }
+
+[hidden] {
+    display: none !important;
+}
+
 body {
-    margin:0;
+    margin: 0;
     height: 100vh;
     overflow: hidden;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--black);
-    background: 
+    background:
         repeating-linear-gradient(
             0deg,
-            rgba(255,255,255,0.08) 0,
-            rgba(255,255,255,0.08) 2px,
-            rgba(0,0,0,0.24) 2px,
-            rgba(0,0,0,0.04) 4px
+            rgba(255, 255, 255, 0.08) 0,
+            rgba(255, 255, 255, 0.08) 2px,
+            rgba(0, 0, 0, 0.24) 2px,
+            rgba(0, 0, 0, 0.04) 4px
         ),
         linear-gradient(135deg, #8893a3, #c4cad2);
 }
@@ -32,49 +37,39 @@ body {
     position: relative;
     width: 100%;
     height: 100%;
-    padding:28px;
+    padding: 28px;
 }
 
-.desktop-icons {
-    display: flex;
-    flex-direction:column;
-    gap: 24px;
-}
-
-.desktop-icon .icon{
-    display:grip;
-    place-items: centre;
-    width:52;
-    height: 52px;
-    margin:0 auto 7px;
-    border: 2px solid #eee;
-    background: #333;
-    font-size: 27px;
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
-}
-
-.window {
+.app-window {
     position: absolute;
     top: 70px;
     left: 150px;
     width: min(720px, calc(100vw - 190px));
-    height:430px;
+    height: 430px;
     border: 2px solid var(--border);
-    border-radius: 6px 6px 0 0;
-    background: white;
-    box-shadow: 8px 8px 18px rgba(0,0,0, 0.55);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    background: var(--white);
+    box-shadow: 8px 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.projects-window {
+    top: 110px;
+    left: 220px;
+    width: min(680px, calc(100vw - 260px));
 }
 
 .title-bar {
     height: 38px;
     display: flex;
     align-items: center;
-    justify-content: space-betweem;
+    justify-content: space-between;
     padding: 0 10px;
-    color: white;
+    color: var(--white);
     background: linear-gradient(#555, #111);
     border-bottom: 2px solid var(--border);
     user-select: none;
+    cursor: move;
 }
 
 .title-controls {
@@ -82,18 +77,22 @@ body {
     gap: 5px;
 }
 
-.title-controls span{
-    display: grip;
+.title-controls button {
+    display: grid;
     place-items: center;
     width: 18px;
     height: 18px;
+    padding: 0;
     border: 1px solid #aaa;
     border-radius: 3px;
     background: #222;
+    color: var(--white);
+    font: inherit;
     font-size: 11px;
+    cursor: pointer;
 }
 
-.window-body{
+.window-body {
     height: calc(100% - 38px);
     display: grid;
     grid-template-columns: 180px 1fr;
@@ -101,8 +100,8 @@ body {
 }
 
 .sidebar {
-    padding:16px;
-    border-right:2px solid #aaa;
+    padding: 16px;
+    border-right: 2px solid #aaa;
     background:
         repeating-linear-gradient(
             0deg,
@@ -113,31 +112,26 @@ body {
         );
 }
 
-.profile-image{
-    width:128px;
+.profile-image {
+    width: 128px;
     height: 128px;
-    display:grid;
+    display: grid;
     place-items: center;
     margin: 0 auto 15px;
-    border: 2px solid #777;
-    background: #eee;
+    border: 2px solid var(--dark);
+    background: var(--light);
     font-size: 48px;
-}
-
-.sidebar a{
-    display:block;
-    margin:7px 0;
-    color:black;
 }
 
 .content {
     overflow-y: auto;
     padding: 28px;
-    background: white;
+    background: var(--white);
 }
 
-h1, h2 {
-    margin-top:0;
+h1,
+h2 {
+    margin-top: 0;
     font-family: Georgia, serif;
 }
 
@@ -147,43 +141,52 @@ h1 {
     padding-bottom: 12px;
 }
 
+.projects-body {
+    display: block;
+}
+
+.projects-content {
+    height: 100%;
+}
+
 .projects {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap:12px
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
 .project {
     border: 2px solid #bbb;
-    background: #eee;
+    background: var(--light);
     padding: 14px;
 }
 
-.project h3{
+.project h3 {
     margin: 0 0 8px;
 }
 
-.taskbar{
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
+.taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
     height: 42px;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 4px 8px;
-    border-top:2px solid #aaa;
-    background: linear-gradient(#ddd,#aaa);
+    border-top: 2px solid #aaa;
+    background: linear-gradient(#ddd, #aaa);
     z-index: 100;
 }
 
-.start-button, .task-button{
-    height:32px;
-    border: 1px solid #777;
+.start-button,
+.task-button {
+    height: 32px;
+    border: 1px solid var(--dark);
     border-radius: 5px;
-    background: linear-gradient(#fff,#ddd);
-    color:black;
+    background: linear-gradient(var(--white), #ddd);
+    color: var(--black);
     cursor: pointer;
 }
 
@@ -192,20 +195,149 @@ h1 {
     font-weight: bold;
 }
 
-.task-button{
-    min-width: 160px;
+.taskbar-apps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
 }
 
-.clock{
+.task-button {
+    min-width: 160px;
+    opacity: 0.72;
+}
+
+.task-button.is-open {
+    opacity: 1;
+    background: linear-gradient(#fff, #bbb);
+    font-weight: bold;
+}
+
+.status-boxes {
+    display: flex;
+    gap: 6px;
     margin-left: auto;
+}
+
+.clock,
+.date {
+    min-width: 82px;
     padding: 7px 12px;
-    border: 1px solid #777;
+    border: 1px solid var(--dark);
     background: #ddd;
     font-size: 13px;
+    text-align: center;
 }
 
-@media (max-width:700px) {
-    .window{
+.date {
+    min-width: 96px;
+}
+
+.start-menu {
+    position: fixed;
+    left: 8px;
+    bottom: 46px;
+    width: 350px;
+    height: 450px;
+    display: grid;
+    grid-template-columns: 70% 30%;
+    border: 2px solid var(--border);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    background: linear-gradient(0deg, #aaa, #dedede);
+    box-shadow: 6px 6px 14px rgba(0, 0, 0, 0.45);
+    z-index: 95;
+}
+
+.start-menu-left {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.start-header {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 2px 10px;
+}
+
+.start-header strong {
+    font-size: 26px;
+}
+
+.start-header span {
+    font-size: 12px;
+}
+
+.start-apps {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border: 2px solid var(--border);
+    background: var(--white);
+}
+
+.start-app {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 1px solid #bbb;
+    background: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.start-app:hover,
+.start-app:focus-visible {
+    background: var(--black);
+    color: var(--white);
+}
+
+.start-menu-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 5px;
+    border-left: 2px solid var(--border);
+}
+
+.start-menu-right a {
+    width: 100%;
+    padding: 7px 4px;
+    color: var(--black);
+    text-align: center;
+    text-decoration: none;
+}
+
+.start-menu-right a:hover,
+.start-menu-right a:focus-visible {
+    background: var(--black);
+    color: var(--white);
+}
+
+.start-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 8px;
+}
+
+.start-profile span {
+    font-size: 11px;
+}
+
+@media (max-width: 700px) {
+    .desktop {
+        padding: 0;
+    }
+
+    .app-window,
+    .projects-window {
         left: 15px;
         top: 20px;
         width: calc(100vw - 30px);
@@ -215,10 +347,55 @@ h1 {
     .window-body {
         grid-template-columns: 1fr;
     }
+
     .sidebar {
-        display:none;
+        display: none;
     }
+
     .projects {
         grid-template-columns: 1fr;
+    }
+
+    .taskbar {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .start-button {
+        min-width: 64px;
+    }
+
+    .taskbar-apps {
+        gap: 4px;
+    }
+
+    .task-button {
+        min-width: 0;
+        width: 92px;
+        padding: 0 5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .status-boxes {
+        gap: 3px;
+    }
+
+    .clock,
+    .date {
+        min-width: 0;
+        padding: 7px 5px;
+        font-size: 11px;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .start-menu {
+        left: 4px;
+        bottom: 46px;
+        width: calc(100vw - 8px);
+        height: min(450px, calc(100vh - 50px));
     }
 }
