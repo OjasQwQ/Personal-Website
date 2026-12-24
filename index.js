@@ -168,8 +168,10 @@
             bringToFront(appId);
         });
 
-        titleBar.addEventListener("dblclick", (event) => {
-            if (!event.target.closest(".title-controls")) toggleMaximize(appId);
+        titleBar.addEventListener("click", (event) => {
+            if (event.detail === 2 && !event.target.closest(".title-controls")) {
+                toggleMaximize(appId);
+            }
         });
 
         titleBar.querySelectorAll("[data-action]").forEach((control) => {
