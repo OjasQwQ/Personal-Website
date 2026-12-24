@@ -439,8 +439,32 @@ h1 {
 .project {
     border: 2px solid #bbb;
     background: var(--light);
-    padding: 14px;
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.project-image {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1324 / 625;
+    height: auto;
+    padding: 12px;
+    border-bottom: 2px solid #bbb;
+    background: #fff;
+}
+
+.project-image img {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: block;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: contain;
+}
+
+.project-content {
+    padding: 14px;
 }
 
 .project h3 {
