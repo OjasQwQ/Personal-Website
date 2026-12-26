@@ -415,19 +415,29 @@ h1 {
     height: 100%;
 }
 
-.projects-content h1 {
-    margin: -28px -28px 20px;
-    padding: 12px 28px;
-    border: 0;
-    border-bottom: 2px solid var(--border);
-    background:
-        repeating-linear-gradient(
-            0deg,
-            #dedede 0,
-            #dedede 7px,
-            #c7c7c7 7px,
-            #c7c7c7 8px
-        );
+.coding-stats{
+    display:grid;
+    gap:12px;
+    margin-bottom: 20px;
+}
+
+.coding-stats a{
+    display: block;
+    max-width: 100%;
+}
+
+.coding-stats img{
+    display:block;
+    max-width:100%;
+    height:auto;
+}
+
+.hackatime-stats{
+    width:80%;
+}
+
+.github-coding-map{
+    width:100%;
 }
 
 .projects {
@@ -461,6 +471,30 @@ h1 {
     width: calc(100% - 24px);
     height: calc(100% - 24px);
     object-fit: contain;
+}
+
+.project-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.project-title-row h3 {
+    margin: 0;
+}
+
+.project-time {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 1.17em;
+    font-weight: normal;
+    white-space: nowrap;
+    color:inherit;
+}
+
+.project-time[data-status="error"] {
+    opacity:0.65;
 }
 
 .project-content {

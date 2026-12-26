@@ -259,3 +259,59 @@
     updateClock();
     setInterval(updateClock, 1000);
 })();
+
+
+
+
+const HACKATIME_USERNAME = "OjasThakur";
+const HACKATIME_PROJECT_NAMES = {
+    "GothOS": "RockOS",
+    "Martian Guide": "Martian_Nav",
+    "Agentic AI Orchestra": "Orchestration_Framework",
+    "T1D Educational Chatbot": "T1D_Bot"
+};
+
+function formatCodingTime(seconds) {
+    const value = Number(seconds) || 0;
+    const hours = Math.floor(value/3600);
+    const minutes= Math.floor((value % 3600) / 60);
+
+    if (hours > 0) {
+        return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m`;
+}
+
+async function loadProjectTime(projectName,element) {
+    const apiProjectName = HACKATIME_PROJECT_NAMES[projectName] ?? projectName;
+    const url = new URL(
+        `/api/v1/users/${encodeURIComponent(HACKATIME_USERNAME)}/projects/details`,
+        "https://hackatime.hackclub.com"
+    );
+
+    try {
+        const response = await fetch(url);
+
+        if(!response.ok) {
+            throw new Error(`Hackatime returned ${response.status}`);
+        }
+
+        const data = await response.json();
+        const project = data.projects?.find(
+            item => item.name.toLowerCase() === apiProjectName.toLowerCase()
+        );
+        const seconds = Number(project?.total_seconds) || 0;
+
+        element.textContent = formatCodingTime(seconds);
+        element.title = `${seconds} seconds`;
+        element.dataset.status = "loaded";
+    } catch (error) {
+        console.error(`Failed to load project time for ${projectName}:`, error);
+        element.textContent = "Unavailable";
+        element.dataset.status = "error";
+    }
+}
+
+document.querySelectorAll("[data-project-time]").forEach(element => {
+    loadProjectTime(element.dataset.projectTime, element);
+});
