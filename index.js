@@ -315,3 +315,128 @@ async function loadProjectTime(projectName,element) {
 document.querySelectorAll("[data-project-time]").forEach(element => {
     loadProjectTime(element.dataset.projectTime, element);
 });
+
+
+const SPOTIFY_API_URL = "/api/spotify";
+
+const spotifyCard = document.querySelector("#spotify-card");
+const spotifyStatus = document.querySelector("#spotify-status");
+const spotifyLink = document.querySelector("#spotify-link");
+const spotifyCover = document.querySelector("#spotify-cover");
+const spotifyCoverPlaceholder = document.querySelector("#spotify-cover-placeholder");
+const spotifyTitle = document.querySelector("#spotify-title");
+const spotifyArtist = document.querySelector("#spotify-artist");
+const spotifyAlbum = document.querySelector("#spotify-album");
+
+spotifyCover?.addEventListener("error", () => {
+    spotifyCover.hidden = true;
+    spotifyCoverPlaceholder.hidden = false;
+});
+
+function getSafeSpotifyUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:"
+            ? url.href
+            : "https://open.spotify.com";
+    } catch {
+        return "https://open.spotify.com";
+    }
+}
+
+async function fetchSpotifyTrack() {
+    const nowPlayingResponse = await fetch(
+        `${SPOTIFY_API_URL}/now-playing`,
+        { cache: "no-store" }
+    );
+
+    if (!nowPlayingResponse.ok) {
+        throw new Error(
+            `Spotify now-playing API returned ${nowPlayingResponse.status}`
+        );
+    }
+    const nowPlaying = await nowPlayingResponse.json();
+
+    if (nowPlaying.isPlaying) {
+        return { ...nowPlaying, isPlaying: true };
+    }
+
+    const lastPlayedResponse = await fetch(
+        `${SPOTIFY_API_URL}/last-played`,
+        { cache: "no-store" }
+    );
+
+    if (!lastPlayedResponse.ok) {
+        throw new Error(
+            `Spotify last-played API returned ${lastPlayedResponse.status}`
+        );
+    }
+
+    return {
+        ...(await lastPlayedResponse.json()),
+        isPlaying: false
+    };
+}
+
+async function loadSpotifyTrack() {
+    if (
+        !spotifyCard ||
+        !spotifyStatus ||
+        !spotifyLink ||
+        !spotifyCover ||
+        !spotifyCoverPlaceholder ||
+        !spotifyTitle ||
+        !spotifyArtist ||
+        !spotifyAlbum
+    ) {
+        return;
+    }
+
+    try {
+        const track = await fetchSpotifyTrack();
+
+        spotifyStatus.textContent = track.isPlaying
+            ? "Spotify - Currently Playing"
+            :"Spotify - Last Played";
+        spotifyTitle.textContent = track.title || "Unknown track";
+        spotifyArtist.textContent = track.artist || "Unknown artist";
+        spotifyAlbum.textContent = track.album || "";
+
+        spotifyLink.href = getSafeSpotifyUrl(track.songUrl);
+        spotifyLink.setAttribute(
+            "aria-label",
+            `Open ${track.title || "track"} by ${
+                track.artist || "unknown artist"
+            } on Spotify`
+        );
+
+        if (track.albumCover) {
+            spotifyCover.src = track.albumCover;
+            spotifyCover.alt = `${
+                track.album || track.title || "Album"
+            } cover`;
+            spotifyCover.hidden = false;
+            spotifyCoverPlaceholder.hidden = true;
+        } else {
+            spotifyCover.hidden = true;
+            spotifyCoverPlaceholder.hidden = false;
+        }
+
+        spotifyCard.dataset.status = "loaded";
+    } catch (error) {
+        console.error("Failed to load Spotify track:", error);
+
+        spotifyStatus.textContent = "Spotify - Unavailable";
+        spotifyTitle.textContent = "Unable to load Spotify";
+        spotifyArtist.textContent = "Try again shortly";
+        spotifyAlbum.textContent = "";
+        spotifyLink.href = "https://open.spotify.com";
+
+        spotifyCover.hidden = true;
+        spotifyCoverPlaceholder.hidden = false;
+        spotifyCard.dataset.status = "error";
+    }
+}
+
+loadSpotifyTrack();
+setInterval(loadSpotifyTrack, 10000);
