@@ -320,7 +320,6 @@ document.querySelectorAll("[data-project-time]").forEach(element => {
 const SPOTIFY_API_URL = "/api/spotify";
 
 const spotifyCard = document.querySelector("#spotify-card");
-const spotifyStatus = document.querySelector("#spotify-status");
 const spotifyLink = document.querySelector("#spotify-link");
 const spotifyCover = document.querySelector("#spotify-cover");
 const spotifyCoverPlaceholder = document.querySelector("#spotify-cover-placeholder");
@@ -385,7 +384,6 @@ async function fetchSpotifyTrack() {
 async function loadSpotifyTrack() {
     if (
         !spotifyCard ||
-        !spotifyStatus ||
         !spotifyLink ||
         !spotifyCover ||
         !spotifyCoverPlaceholder ||
@@ -399,9 +397,6 @@ async function loadSpotifyTrack() {
     try {
         const track = await fetchSpotifyTrack();
 
-        spotifyStatus.textContent = track.isPlaying
-            ? "Spotify - Currently Playing"
-            :"Spotify - Last Played";
         spotifyTitle.textContent = track.title || "Unknown track";
         spotifyArtist.textContent = track.artist || "Unknown artist";
         spotifyAlbum.textContent = track.album || "";
@@ -430,7 +425,6 @@ async function loadSpotifyTrack() {
     } catch (error) {
         console.error("Failed to load Spotify track:", error);
 
-        spotifyStatus.textContent = "Spotify - Unavailable";
         spotifyTitle.textContent = "Unable to load Spotify";
         spotifyArtist.textContent = "Try again shortly";
         spotifyAlbum.textContent = "";
