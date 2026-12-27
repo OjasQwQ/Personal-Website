@@ -524,7 +524,7 @@ h1 {
     padding: 4px 8px;
     border-top: 2px solid #aaa;
     background: linear-gradient(#ddd, #aaa);
-    z-index: 100;
+    z-index: 1000;
 }
 
 .start-button,
@@ -592,26 +592,7 @@ h1 {
     overflow:hidden;
     background: var(--panel);
     box-shadow: 6px 6px 14px rgba(0,0,0,0.45);
-    z-index:110;
-}
-
-.spotify-titlebar {
-    height: 34px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 10px;
-    background: linear-gradient(#555, #111);
-    color:var(--white);
-    font-size:12px;
-    font-weight:bold;
-}
-
-.spotify-icon{
-    width:16px;
-    height: 16px;
-    flex: 0 0 16px;
-    fill: currentColor;
+    z-index:0;
 }
 
 .spotify-track {
@@ -690,7 +671,7 @@ h1 {
     border-top-right-radius: 5px;
     background: linear-gradient(0deg, #aaa, #dedede);
     box-shadow: 6px 6px 14px rgba(0, 0, 0, 0.45);
-    z-index: 95;
+    z-index: 999;
 }
 
 .start-menu-left {
