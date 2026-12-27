@@ -345,20 +345,24 @@ function getSafeSpotifyUrl(value) {
 }
 
 async function fetchSpotifyTrack() {
-    const nowPlayingResponse = await fetch(
-        `${SPOTIFY_API_URL}/now-playing`,
-        { cache: "no-store" }
-    );
-
-    if (!nowPlayingResponse.ok) {
-        throw new Error(
-            `Spotify now-playing API returned ${nowPlayingResponse.status}`
+    try {
+        const nowPlayingResponse = await fetch(
+            `${SPOTIFY_API_URL}/now-playing`,
+            { cache: "no-store" }
         );
-    }
-    const nowPlaying = await nowPlayingResponse.json();
 
-    if (nowPlaying.isPlaying) {
-        return { ...nowPlaying, isPlaying: true };
+        if (nowPlayingResponse.ok) {
+            const nowPlaying = await nowPlayingResponse.json();
+            if (nowPlaying.isPlaying) {
+                return { ...nowPlaying, isPlaying: true };
+            }
+        } else {
+            console.warn(
+                `Spotify now-playing API returned ${nowPlayingResponse.status}; using last played`
+            );
+        }
+    } catch (error) {
+        console.warn("Spotify now-playing request failed; using last played", error);
     }
 
     const lastPlayedResponse = await fetch(

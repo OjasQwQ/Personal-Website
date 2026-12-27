@@ -57,6 +57,13 @@ async function spotifyRequest(path) {
         }
     });
 
+    if (!response.ok) {
+        const body = await response.text();
+        throw new Error(
+            `Spotify API returned ${response.status}: ${body || "No response body"}`
+        );
+    }
+
     return response;
 }
 
