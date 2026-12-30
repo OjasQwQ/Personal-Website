@@ -205,7 +205,9 @@ body {
     place-items: center;
     margin: 0;
     border: 2px solid var(--dark);
-    background: var(--light);
+    background-image: url("Assets/Pfp.JPG");
+    background-position: center 15%;
+    background-size: cover;
     font-size: 48px;
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
 }
@@ -239,32 +241,13 @@ body {
     right: 0;
     width: calc(100% - 400px);
     display: flex;
-    flex-direction: column;
-    gap: 6px 8px;
+    flex-direction: row;
+    gap: 8px;
     margin-top: 0;
 }
 
-.profile-links-row {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-}
-
-.profile-links-top a:nth-child(1) {
+.profile-links a {
     flex: 1 1 0;
-}
-
-.profile-links-top a:nth-child(2) {
-    flex: 1.65 1 0;
-}
-
-.profile-links-bottom a:nth-child(1),
-.profile-links-bottom a:nth-child(2) {
-    flex: 1.15 1 0;
-}
-
-.profile-links-bottom a:nth-child(3) {
-    flex: 0.7 1 0;
 }
 
 .profile-links a,
@@ -290,11 +273,12 @@ body {
 }
 
 .profile-links a {
+    justify-content: center;
     width: 100%;
     min-width: 0;
-    min-height: 22px;
-    padding: 0 4px;
-    gap: 4px;
+    min-height: 28px;
+    padding: 0;
+    gap: 0;
     border: 1px solid #aaa;
     border-radius: 5px;
     overflow: hidden;
@@ -306,9 +290,9 @@ body {
 }
 
 .profile-links .button-icon {
-    width: 12px;
-    height: 12px;
-    flex-basis: 12px;
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
 }
 
 .profile-links a::before {
@@ -345,7 +329,6 @@ body {
     fill: currentColor;
 }
 
-.profile-links a span,
 .project-actions a span {
     position: relative;
     z-index: 1;
@@ -775,6 +758,7 @@ h1 {
 
     .profile-banner {
         height: 180px;
+        background-image: url(Assets\Pfp.JPG);
     }
 
     .profile-card {
