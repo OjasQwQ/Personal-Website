@@ -652,7 +652,8 @@ h1 {
     border: 2px solid var(--border);
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
-    background: linear-gradient(0deg, #aaa, #dedede);
+    color: var(--white);
+    background: linear-gradient(#555, #111);
     box-shadow: 6px 6px 14px rgba(0, 0, 0, 0.45);
     z-index: 999;
 }
@@ -717,7 +718,7 @@ h1 {
 .start-menu-right a {
     width: 100%;
     padding: 7px 4px;
-    color: var(--black);
+    color: var(--white);
     text-align: center;
     text-decoration: none;
 }
