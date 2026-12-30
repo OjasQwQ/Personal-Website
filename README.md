@@ -65,3 +65,7 @@ If no track is currently playing, the Spotify card falls back to the last played
 - [T1D Education Chatbot](https://github.com/OjasQwQ/T1D_Bot)
 
 (Not my best ones but wtv!)
+
+## AI Use
+
+AI was used in this project for debugging, adjusting the positions on the elements when the dev couldn't and also for guidance for connecting the Spotify API.

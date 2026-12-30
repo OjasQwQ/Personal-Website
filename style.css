@@ -780,7 +780,7 @@ h1 {
 
     .profile-banner {
         height: 180px;
-        background-image: url(Assets\Pfp.JPG);
+        background-image: url("Assets/Pfp.JPG");
     }
 
     .profile-card {
