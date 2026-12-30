@@ -739,6 +739,27 @@ h1 {
     font-size: 11px;
 }
 
+.club-window {
+    top: 60px;
+    left: 180px;
+    width: min(1100px, calc(100vw - 220px));
+    height: min(760px, calc(100vh - 100px));
+}
+
+.club-window .club-body {
+    display: block;
+    height: calc(100% - 38px);
+    overflow: hidden;
+    background: var(--white);
+}
+
+.club-website-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 @media (max-width: 700px) {
     .desktop {
         padding: 0;
